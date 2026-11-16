@@ -25,8 +25,8 @@ jobs:
         uses: astral-sh/setup-uv@v10.3.3
         with:
           enable-cache: false
-      # - name: add-tools.sh
-      #   run: ./add-tools.sh
+      - name: add-tools.sh
+        run: bash ./add-tools.sh
       - name: main.sh
         run: bash ./main.sh
       - name: upload build artifact
