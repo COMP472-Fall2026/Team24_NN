@@ -33,15 +33,15 @@ hash -r
 
 
 curl -LsSf https://astral.sh/uv/install.sh | sh
-curl https://install.duckdb.org | DUCKDB_VERSION=1.5.5 bash
+curl https://install.duckdb.org | DUCKDB_VERSION=2.0.0 bash
 
-cmd="export PATH='/home/$(whoami)/.duckdb/cli/1.5.5':\$PATH"
+cmd="export PATH='/home/$(whoami)/.duckdb/cli/2.0.0':\$PATH"
 grep --quiet --line-regexp --fixed-strings "$cmd" ~/.bashrc ||
 printf '\n%s\n' "$cmd" >> ~/.bashrc
 hash -r
 
 
-export PATH="/home/$(whoami)/.duckdb/cli/1.5.5:$PATH"
+export PATH="/home/$(whoami)/.duckdb/cli/2.0.0:$PATH"
 duckdb --version
 
 code --install-extension analytic-signal.preview-pdf 2>/dev/null || true
