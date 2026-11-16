@@ -2,4 +2,6 @@
 set -xeuo pipefail
 
 echo hello
+
 bsdtar -xvf data/comp-472-project-fall-2026-concordia.zip -C data
+uv run data/bronze.py
