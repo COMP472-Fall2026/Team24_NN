@@ -28,7 +28,7 @@ jobs:
       # - name: add-tools.sh
       #   run: ./add-tools.sh
       - name: main.sh
-        run: ./main.sh
+        run: bash ./main.sh
       - name: upload build artifact
         uses: actions/upload-artifact@v7.0.2
         with:
