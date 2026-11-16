@@ -21,6 +21,8 @@ jobs:
         run: find .
       - name: git ls-files
         run: git ls-files
+      - name: git lfs ls-files
+        run: git lfs ls-files
       - name: shell success
         run: echo "OK"
       - name: astral-sh/setup-uv
