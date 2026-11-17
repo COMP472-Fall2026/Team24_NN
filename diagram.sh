@@ -1,0 +1,1 @@
+uv run pyreverse -o mmd -p pname -d out scripts
