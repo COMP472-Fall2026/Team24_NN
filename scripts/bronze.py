@@ -37,11 +37,11 @@ from (
 );
 """
 
-def bronze(dbname = 'hello.duckdb', quiet=True):
+
+def bronze(dbname="hello.duckdb", quiet=True):
     Path(dbname).unlink(missing_ok=True)
-    
-    with duckdb.connect('hello.duckdb') as con:
-        
+
+    with duckdb.connect("hello.duckdb") as con:
         con.execute(macro)
         img_test = con.read_csv("./data/image_test.csv")
         img_train = con.read_csv("./data/image_train.csv")
@@ -49,7 +49,6 @@ def bronze(dbname = 'hello.duckdb', quiet=True):
         txt_train = con.read_csv("./data/sentiment_train.csv")
         sample_sub = con.read_csv("./data/sample_submission.csv")
 
-        
         img_test.to_table("img_test")
         img_train.to_table("img_train")
         txt_test.to_table("txt_test")
@@ -58,30 +57,32 @@ def bronze(dbname = 'hello.duckdb', quiet=True):
 
         # con.execute("export database '.' (format csv)")
 
-        if quiet: 
+        if quiet:
             return
-            
+
         con.sql("""show tables""").show()
         tables = [img_test, img_train, txt_test, txt_train, sample_sub]
         for t in tables:
             print(t.limit(3).df())
 
-        for t, in con.sql("show tables").fetchall():
+        for (t,) in con.sql("show tables").fetchall():
             s = con.sql(f"from scan({t})")
             print(s.df())
-        
+
         txt_id_cols = set(txt_train.columns) & set(txt_test.columns) & set(sample_sub.columns)
         txt_target_cols = set(txt_train.columns) - set(txt_test.columns)
         txt_feature_cols = set(txt_train.columns) - set(txt_id_cols) - set(txt_target_cols)
         print(txt_id_cols, txt_target_cols, txt_feature_cols)
-        
+
         img_id_cols = set(img_train.columns) & set(img_test.columns) & set(sample_sub.columns)
         img_target_cols = set(img_train.columns) - set(img_test.columns)
         img_feature_cols = set(img_train.columns) - set(img_id_cols) - set(img_target_cols)
         print(img_id_cols, img_target_cols, img_feature_cols)
 
+
 def main():
     bronze()
+
 
 if __name__ == "__main__":
     main()
