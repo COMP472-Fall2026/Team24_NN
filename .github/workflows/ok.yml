@@ -37,6 +37,8 @@ jobs:
         run: uv run scripts/ok.py
       - name: main.sh
         run: bash ./main.sh
+      - name: pytest
+        run: uv run pytest
       - name: upload build artifact
         uses: actions/upload-artifact@v7.0.2
         with:
