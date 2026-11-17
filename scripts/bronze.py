@@ -80,4 +80,8 @@ def bronze(dbname = 'hello.duckdb', quiet=True):
         img_feature_cols = set(img_train.columns) - set(img_id_cols) - set(img_target_cols)
         print(img_id_cols, img_target_cols, img_feature_cols)
 
-bronze()
+def main():
+    bronze()
+
+if __name__ == "__main__":
+    main()
