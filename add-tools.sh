@@ -52,6 +52,14 @@ sudo apt-get update -qq 2>/dev/null || true
 sudo apt-get install -qq -y libarchive-tools
 sudo apt-get install -qq -y poppler-utils
 
+# sudo apt-get install -qq -y llvm           # llvm-objdump, llvm-nm, llvm-readelf, llvm-ar, llvm-symbolizer
+sudo apt-get install -qq -y clang-format   # formatter
+sudo apt-get install -qq -y clang-tidy     # linter / static analyzer
+
+# sudo apt-get install -qq -y clang-tools  # scan-build (Clang Static Analyzer)
+# sudo apt-get install -qq -y clang        # C/C++ compiler
+# sudo apt-get install -qq -y lld          # LLVM linker
+
 # sudo apt-get install -qq -y pandoc
 # sudo apt-get install -qq -y texlive
 # sudo apt-get install -qq -y texlive-xetex texlive-fonts-recommended texlive-plain-generic
