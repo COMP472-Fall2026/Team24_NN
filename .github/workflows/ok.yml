@@ -31,6 +31,8 @@ jobs:
           enable-cache: false
       - name: add-tools.sh
         run: bash ./add-tools.sh
+      - name: uv sync
+        run: uv sync
       - name: ok.py
         run: uv run scripts/ok.py
       - name: main.sh
