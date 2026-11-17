@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment: kaggle-env-gh
     steps:
       - uses: actions/checkout@v7.0.1
         with:
