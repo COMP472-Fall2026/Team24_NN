@@ -39,10 +39,10 @@ from (
 """
 
 
-def bronze(dbname="hello.duckdb", quiet=True):
+def bronze(dbname="out/hello.duckdb", quiet=True):
     Path(dbname).unlink(missing_ok=True)
 
-    with duckdb.connect("hello.duckdb") as con:
+    with duckdb.connect(dbname) as con:
         con.execute(macro)
         img_test = con.read_csv("./data/image_test.csv")
         img_train = con.read_csv("./data/image_train.csv")
