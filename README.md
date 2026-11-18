@@ -41,5 +41,8 @@ flowchart LR
 ```
 # todo
  - make todo list
+ - report outline
+ - presentation outline
+ - bullet points
 
 # report outline
