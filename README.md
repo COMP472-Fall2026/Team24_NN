@@ -56,5 +56,12 @@ flowchart LR
  - report outline
  - presentation outline
  - bullet points
+ - build out data pipeline architecture as per diagram
+ - create the report
+ - extract relevant data out of pipeline
+ - create views and analysis on the training data
+ - automate the creation of charts and tables for the report to import them
+ - clustering
+ - 
 
 # report outline
