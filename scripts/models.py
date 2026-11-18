@@ -8,6 +8,7 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
 from sklearn.tree import DecisionTreeClassifier
+# from sklearn.preprocessing import StandardScaler
 
 
 def seed():
@@ -48,4 +49,4 @@ class UserDecisionTree(DecisionTreeClassifier, ClassifierMixin, BaseEstimator): 
 
 
 # random forest (numpy)
-class RandomForest(RandomForestClassifier, ClassifierMixin, BaseEstimator): ...
+class UserRandomForest(RandomForestClassifier, ClassifierMixin, BaseEstimator): ...
