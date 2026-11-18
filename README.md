@@ -3,7 +3,7 @@
 - Constantinos Korres 40264869
 - Angad Singh 40285566
 
-
+# architecture
 ```mermaid
 flowchart LR
     Data["X, y"] --> CV["StratifiedKFold<br/>n_splits=5, shuffle=True, random_state=seed()"]
