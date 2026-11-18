@@ -39,6 +39,11 @@ flowchart LR
 
     Agg --> Select["Select best model"]
 ```
+# strategy
+ - code
+   - ci/cd
+   - auto-submit
+
 # todo
  - make todo list
  - report outline
