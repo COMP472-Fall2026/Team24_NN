@@ -5,14 +5,14 @@
 
 ```mermaid
 flowchart LR
-    Data["Dataset X, y"] --> CV["CV split into k folds<br/>random_state=seed()"]
-    CV --> Fold["Each fold:<br/>train / validation"]
-    Fold --> Scale["StandardScaler<br/>fit on train fold only"]
+    Data["X, y"] --> CV["StratifiedKFold<br/>n_splits=5, shuffle=True, random_state=seed()"]
+    CV --> Fold["StratifiedKFold.split<br/>train / validation indices"]
+    Fold --> Scale["Pipeline: StandardScaler<br/>fit on train fold only"]
 
     subgraph Baselines
-        Mode
-        Rand["Random"]
-        GS_LR["GridSearchCV"] --> LogReg
+        Mode["DummyClassifier<br/>most_frequent"]
+        Rand["DummyClassifier<br/>uniform"]
+        GS_LR["GridSearchCV"] --> LogReg["LogisticRegression"]
     end
 
     subgraph Reference["sklearn reference"]
