@@ -90,7 +90,8 @@ class ClassifierFactory:
             # user
             {
                 "clf": [UserKNN()],
-                "clf__n_neighbors": [3, 5, 11]},
+                "clf__n_neighbors": [3, 5, 11],
+            },
             {
                 "clf": [UserDecisionTree(random_state=seed())],
                 "clf__max_depth": [None, 5, 10],
