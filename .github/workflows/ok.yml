@@ -54,14 +54,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p kaggle-docs
-          uv run kaggle competitions pages "$COMP" list --content --format json > kaggle-docs/pages.json
+          uv run kaggle competitions pages comp-472-project-fall-2026-concordia list --content --format json > kaggle-docs/pages.json
           jq -c '.[]' kaggle-docs/pages.json | while read -r p; do
             name=$(jq -r '.name' <<<"$p" | tr -c 'A-Za-z0-9._-' '_')
             jq -r '.content' <<<"$p" > "kaggle-docs/${name}.md"
           done
           ls -la kaggle-docs
         env:
-          COMP: comp-472-project-fall-2026-concordia
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
       - name: upload kaggle docs
         uses: actions/upload-artifact@v7.0.2
