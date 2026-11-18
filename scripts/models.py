@@ -3,6 +3,7 @@
 # from sklearn.linear_model import LogisticRegression
 # from sklearn.neighbors import NearestCentroid
 
+from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.neural_network import MLPClassifier
@@ -15,7 +16,7 @@ def seed():
 
 # todo:
 
-# mean regressor (dummy)
+# mode classifier (dummy)
 # random regressor (dummy)
 # logistic regressor (baseline)
 
@@ -36,13 +37,15 @@ class SKLForest(RandomForestClassifier): ...
 class SKLMLP(MLPClassifier): ...
 
 
+# user implemented models (todo)
+# maps to reference implementation for now
 # knn (numpy)
-class UserKNN(KNeighborsClassifier): ...
+class UserKNN(KNeighborsClassifier, ClassifierMixin, BaseEstimator): ...
 
 
 # decision tree (numpy)
-class UserDecisionTree(DecisionTreeClassifier): ...
+class UserDecisionTree(DecisionTreeClassifier, ClassifierMixin, BaseEstimator): ...
 
 
 # random forest (numpy)
-class RandomForest(RandomForestClassifier): ...
+class RandomForest(RandomForestClassifier, ClassifierMixin, BaseEstimator): ...
