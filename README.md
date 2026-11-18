@@ -3,7 +3,7 @@
 - Constantinos Korres 40264869
 
 
-```
+```mermaid
 flowchart LR
     Data["Dataset X, y"] --> CV["CV split into k folds<br/>random_state=seed()"]
     CV --> Fold["Each fold:<br/>train / validation"]
