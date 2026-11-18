@@ -1,6 +1,7 @@
 # Team24_NN
 - Elion Abdyli 40132982
 - Constantinos Korres 40264869
+- Angad Singh 40285566
 
 
 ```mermaid
