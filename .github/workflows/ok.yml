@@ -3,9 +3,12 @@ name: ok
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**/*.md'
   pull_request:
     branches: [main]
-
+    paths-ignore:
+      - '**/*.md'
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -50,21 +53,3 @@ jobs:
           name: report
           path: README.md
           archive: false
-      - name: kaggle competition docs
-        run: |
-          set -euo pipefail
-          mkdir -p kaggle-docs
-          uv run kaggle competitions pages "$COMP" list --content --format json > kaggle-docs/pages.json
-          jq -c '.[]' kaggle-docs/pages.json | while read -r p; do
-            name=$(jq -r '.name' <<<"$p" | tr -c 'A-Za-z0-9._-' '_')
-            jq -r '.content' <<<"$p" > "kaggle-docs/${name}.md"
-          done
-          ls -la kaggle-docs
-        env:
-          COMP: comp-472-project-fall-2026-concordia
-          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
-      - name: upload kaggle docs
-        uses: actions/upload-artifact@v7.0.2
-        with:
-          name: kaggle-docs
-          path: kaggle-docs/
