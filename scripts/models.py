@@ -124,6 +124,3 @@ class ClassifierFactory:
 # outer_results = pd.DataFrame(outer.cv_results_)
 # split_cols = [c for c in outer_results if c.startswith("split") and c.endswith("_test_score")]
 # print(outer_results[split_cols + ["mean_test_score", "std_test_score"]])
-
-
-

@@ -1,8 +1,9 @@
 from pathlib import Path
 
 import duckdb
-class DB:
 
+
+class DB:
     macro = r"""
     create macro scan(x) as table
     select
@@ -38,7 +39,6 @@ class DB:
         from query_table(x)
     );
     """
-
 
     def bronze(dbname="out/hello.duckdb", quiet=True):
         Path(dbname).unlink(missing_ok=True)
@@ -80,7 +80,6 @@ class DB:
             img_target_cols = set(img_train.columns) - set(img_test.columns)
             img_feature_cols = set(img_train.columns) - set(img_id_cols) - set(img_target_cols)
             print(img_id_cols, img_target_cols, img_feature_cols)
-
 
 
 def main():
