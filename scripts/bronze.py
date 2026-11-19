@@ -166,7 +166,7 @@ def txt_task():
 
     y_te = outer.predict(X_te)
 
-    df_sub = pd.Dataframe({"id": ids, "label": y_te})
+    df_sub = pd.DataFrame({"id": ids, "label": y_te})
     with DB.con() as con:
         con.sql("from df_sub").to_table("txt_y_test")
 
@@ -198,7 +198,7 @@ def img_task():
 
     y_te = outer.predict(X_te)
 
-    df_sub = pd.Dataframe({"id": ids, "label": y_te})
+    df_sub = pd.DataFrame({"id": ids, "label": y_te})
     with DB.con() as con:
         con.sql("from df_sub").to_table("img_y_test")
 
