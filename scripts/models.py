@@ -102,4 +102,3 @@ class ClassifierFactory:
             #     "clf__max_depth": [None, 5, 10],
             # },
         ]
-

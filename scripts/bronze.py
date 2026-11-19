@@ -157,14 +157,15 @@ def txt_task():
         factory.param_grid(),
         cv=5,
     )
-    outer = GridSearchCV(
-        search,
-        {},
-        cv=5,
-    )
-    outer.fit(X_tr, y_tr)
 
-    y_te = outer.predict(X_te)
+    # outer = GridSearchCV(
+    #     search,
+    #     {},
+    #     cv=5,
+    # )
+    search.fit(X_tr, y_tr)
+
+    y_te = search.predict(X_te)
 
     df_sub = pd.DataFrame({"id": ids, "label": y_te})
     with DB.con() as con:
@@ -189,14 +190,15 @@ def img_task():
         factory.param_grid(),
         cv=5,
     )
-    outer = GridSearchCV(
-        search,
-        {},
-        cv=5,
-    )
-    outer.fit(X_tr, y_tr)
 
-    y_te = outer.predict(X_te)
+    # outer = GridSearchCV(
+    #     search,
+    #     {},
+    #     cv=5,
+    # )
+    search.fit(X_tr, y_tr)
+
+    y_te = search.predict(X_te)
 
     df_sub = pd.DataFrame({"id": ids, "label": y_te})
     with DB.con() as con:
