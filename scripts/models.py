@@ -67,7 +67,7 @@ class ClassifierFactory:
             {"clf": [DummyClassifier(strategy="prior", random_state=seed())]},
             # {"clf": [DummyClassifier(strategy="stratified", random_state=seed())]},
             # {"clf": [LogisticRegression(max_iter=5000)], "clf__C": [0.01, 0.1, 1, 10]},
-            # {"clf": [NearestCentroid()]},
+            {"clf": [NearestCentroid()]},
             # # sklearn
             # {
             #     "clf": [SKLKNN()],
