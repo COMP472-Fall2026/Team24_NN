@@ -52,14 +52,15 @@ class DB:
     @staticmethod
     def bronze(dbname="out/hello.duckdb", quiet=True):
         Path(dbname).unlink(missing_ok=True)
+        datapath = Path("./data")
 
         with duckdb.connect(Path(dbname)) as con:
             con.execute(DB.macro)
-            img_test = con.read_csv("./data/image_test.csv")
-            img_train = con.read_csv("./data/image_train.csv")
-            txt_test = con.read_csv("./data/sentiment_test.csv")
-            txt_train = con.read_csv("./data/sentiment_train.csv")
-            sample_sub = con.read_csv("./data/sample_submission.csv")
+            img_test = con.read_csv(datapath / "image_test.csv")
+            img_train = con.read_csv(datapath / "image_train.csv")
+            txt_test = con.read_csv(datapath / "sentiment_test.csv")
+            txt_train = con.read_csv(datapath / "sentiment_train.csv")
+            sample_sub = con.read_csv(datapath / "sample_submission.csv")
 
             img_test.to_table("img_test")
             img_train.to_table("img_train")
@@ -98,9 +99,9 @@ class DB:
             img_sub = con.sql("from img_y_test")
 
             sub = txt_sub.union(img_sub)
-
+            outpath = Path("./out")
             sub.to_table("submission")
-            con.execute("export database './out' (format csv)")
+            con.execute(f"export database '{str(outpath)}' (format csv)")
 
             sub.show()
 
