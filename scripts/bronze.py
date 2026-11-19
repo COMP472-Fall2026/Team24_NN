@@ -164,7 +164,6 @@ def txt_task():
     print(y_te)
 
 
-
 def img_task(): ...
 
 

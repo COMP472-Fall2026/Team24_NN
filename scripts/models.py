@@ -72,7 +72,7 @@ class ClassifierFactory:
             # {
             #     "clf": [SKLKNN()],
             #     "clf__n_neighbors": [3, 5, 11],
-            },
+            # },
             # {
             #     "clf": [SKLTree(random_state=seed())],
             #     "clf__max_depth": [None, 5, 10],
