@@ -9,7 +9,8 @@ def submit_to_kaggle(competition, file_path, message):
 
 if __name__ == "__main__":
     competition = "comp-472-project-fall-2026-concordia"
-    file_path = "data/sample_submission.csv"
+    # file_path = "data/sample_submission.csv"
+    file_path = "out/submission.csv"
     message = "submission message"
 
     submit_to_kaggle(competition, file_path, message)
