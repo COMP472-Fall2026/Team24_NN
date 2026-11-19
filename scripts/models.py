@@ -103,24 +103,3 @@ class ClassifierFactory:
             # },
         ]
 
-
-# we're looking for a usage like something along these lines
-
-# import pandas as pd
-# from sklearn.model_selection import GridSearchCV
-
-# factory = ClassifierFactory()
-# search = GridSearchCV(factory.build_pipeline(), factory.param_grid(), cv=5)
-
-# outer = GridSearchCV(search, {}, cv=5)
-# outer.fit(X_train, y_train)
-
-# # inner: every model's CV performance
-# results = pd.DataFrame(outer.best_estimator_.cv_results_)
-# results["model"] = results["param_clf"].map(lambda c: type(c).__name__)
-# print(results[["model", "params", "mean_test_score", "std_test_score", "rank_test_score"]])
-
-# # outer: nested CV score, one per outer fold
-# outer_results = pd.DataFrame(outer.cv_results_)
-# split_cols = [c for c in outer_results if c.startswith("split") and c.endswith("_test_score")]
-# print(outer_results[split_cols + ["mean_test_score", "std_test_score"]])
