@@ -190,6 +190,7 @@ def img_task():
         factory.param_grid(),
         cv=5,
         verbose=10,
+        n_jobs=2,
     )
 
     # outer = GridSearchCV(
