@@ -1,6 +1,8 @@
 from pathlib import Path
-
+import numpy as np
 import duckdb
+
+# todo: develop this
 
 
 class DB:
@@ -40,10 +42,16 @@ class DB:
     );
     """
 
+    @staticmethod
+    def con():
+        fp = Path("out/hello.duckdb")
+        return duckdb.connect(fp)
+
+    @staticmethod
     def bronze(dbname="out/hello.duckdb", quiet=True):
         Path(dbname).unlink(missing_ok=True)
 
-        with duckdb.connect(dbname) as con:
+        with duckdb.connect(Path(dbname)) as con:
             con.execute(DB.macro)
             img_test = con.read_csv("./data/image_test.csv")
             img_train = con.read_csv("./data/image_train.csv")
@@ -81,9 +89,59 @@ class DB:
             img_feature_cols = set(img_train.columns) - set(img_id_cols) - set(img_target_cols)
             print(img_id_cols, img_target_cols, img_feature_cols)
 
+    @staticmethod
+    def egress():
+        with DB.con() as con:
+            txt_sub = con.sql("from txt_y_test")
+            img_sub = con.sql("from img_y_test")
+
+            sub = txt_sub.union(img_sub)
+
+            sub.to_table("submission")
+            con.execute("export database './out' (format csv)")
+
+            sub.show()
+
+    # ingress would look something like this:
+    @staticmethod
+    def get_numpy_txt_task():
+
+        with DB.con() as con:
+            X_tr = np.stack(
+                list(con.sql("select columns('feature_*') from txt_train").fetchnumpy().values()),
+                axis=1,
+            )
+            y_tr = con.sql("select label from txt_train").fetchnumpy()["label"]
+            X_te = np.stack(
+                list(con.sql("select columns('feature_*') from txt_test").fetchnumpy().values()),
+                axis=1,
+            )
+            ids = con.sql("select id from txt_test").df()["id"]
+        return X_tr, y_tr, X_te, ids
+
+    @staticmethod
+    def get_numpy_img_task():
+
+        with DB.con() as con:
+            X_tr = np.stack(
+                list(con.sql("select columns('feature_*') from img_train").fetchnumpy().values()),
+                axis=1,
+            )
+            y_tr = con.sql("select label from img_train").fetchnumpy()["label"]
+            X_te = np.stack(
+                list(con.sql("select columns('feature_*') from img_test").fetchnumpy().values()),
+                axis=1,
+            )
+            ids = con.sql("select id from img_test").df()["id"]
+        return X_tr, y_tr, X_te, ids
+
 
 def main():
     DB.bronze()
+
+    print(DB.get_numpy_img_task())
+    print(DB.get_numpy_txt_task())
+    # DB.egress()
 
 
 if __name__ == "__main__":
