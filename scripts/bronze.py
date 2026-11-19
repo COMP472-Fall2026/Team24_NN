@@ -1,4 +1,5 @@
 from pathlib import Path
+import pandas as pd
 
 import duckdb
 import numpy as np
@@ -137,6 +138,9 @@ class DB:
         return X_tr, y_tr, X_te, ids
 
 
+# todo: egress
+
+
 def txt_task():
     (
         X_tr,
@@ -161,10 +165,44 @@ def txt_task():
     outer.fit(X_tr, y_tr)
 
     y_te = outer.predict(X_te)
+
+    df_sub = pd.Dataframe({"id": ids, "label": y_te})
+    with DB.con() as con:
+        con.sql("from df_sub").to_table("txt_y_test")
+
     print(y_te)
 
 
-def img_task(): ...
+def img_task():
+    (
+        X_tr,
+        y_tr,
+        X_te,
+        ids,
+    ) = DB.get_numpy_img_task()
+    from sklearn.model_selection import GridSearchCV
+    from models import ClassifierFactory
+
+    factory = ClassifierFactory()
+    search = GridSearchCV(
+        factory.build_pipeline(),
+        factory.param_grid(),
+        cv=5,
+    )
+    outer = GridSearchCV(
+        search,
+        {},
+        cv=5,
+    )
+    outer.fit(X_tr, y_tr)
+
+    y_te = outer.predict(X_te)
+
+    df_sub = pd.Dataframe({"id": ids, "label": y_te})
+    with DB.con() as con:
+        con.sql("from df_sub").to_table("img_y_test")
+
+    print(y_te)
 
 
 def main():
@@ -173,6 +211,7 @@ def main():
     print(DB.get_numpy_img_task())
     print(DB.get_numpy_txt_task())
     txt_task()
+    img_task()
     # DB.egress()
 
 
