@@ -73,34 +73,34 @@ class ClassifierFactory:
                 "clf": [SKLKNN()],
                 "clf__n_neighbors": [3, 5, 11],
             },
-            {
-                "clf": [SKLTree(random_state=seed())],
-                "clf__max_depth": [None, 5, 10],
-            },
-            {
-                "clf": [SKLForest(random_state=seed())],
-                "clf__n_estimators": [100, 300],
-                "clf__max_depth": [None, 5, 10],
-            },
-            {
-                "clf": [SKLMLP(max_iter=1000, random_state=seed())],
-                "clf__hidden_layer_sizes": [(50,), (100,)],
-                "clf__alpha": [1e-4, 1e-2],
-            },
-            # user
-            {
-                "clf": [UserKNN()],
-                "clf__n_neighbors": [3, 5, 11],
-            },
-            {
-                "clf": [UserDecisionTree(random_state=seed())],
-                "clf__max_depth": [None, 5, 10],
-            },
-            {
-                "clf": [UserRandomForest(random_state=seed())],
-                "clf__n_estimators": [100, 300],
-                "clf__max_depth": [None, 5, 10],
-            },
+            # {
+            #     "clf": [SKLTree(random_state=seed())],
+            #     "clf__max_depth": [None, 5, 10],
+            # },
+            # {
+            #     "clf": [SKLForest(random_state=seed())],
+            #     "clf__n_estimators": [100, 300],
+            #     "clf__max_depth": [None, 5, 10],
+            # },
+            # {
+            #     "clf": [SKLMLP(max_iter=1000, random_state=seed())],
+            #     "clf__hidden_layer_sizes": [(50,), (100,)],
+            #     "clf__alpha": [1e-4, 1e-2],
+            # },
+            # # user
+            # {
+            #     "clf": [UserKNN()],
+            #     "clf__n_neighbors": [3, 5, 11],
+            # },
+            # {
+            #     "clf": [UserDecisionTree(random_state=seed())],
+            #     "clf__max_depth": [None, 5, 10],
+            # },
+            # {
+            #     "clf": [UserRandomForest(random_state=seed())],
+            #     "clf__n_estimators": [100, 300],
+            #     "clf__max_depth": [None, 5, 10],
+            # },
         ]
 
 
