@@ -1,6 +1,7 @@
 from pathlib import Path
-import numpy as np
+
 import duckdb
+import numpy as np
 
 # todo: develop this
 
