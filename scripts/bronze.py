@@ -137,11 +137,43 @@ class DB:
         return X_tr, y_tr, X_te, ids
 
 
+def txt_task():
+    (
+        X_tr,
+        y_tr,
+        X_te,
+        ids,
+    ) = DB.get_numpy_txt_task()
+    from sklearn.model_selection import GridSearchCV
+    from models import ClassifierFactory
+
+    factory = ClassifierFactory()
+    search = GridSearchCV(
+        factory.build_pipeline(),
+        factory.param_grid(),
+        cv=5,
+    )
+    outer = GridSearchCV(
+        search,
+        {},
+        cv=5,
+    )
+    outer.fit(X_tr, y_tr)
+
+    y_te = outer.predict(X_te)
+    print(y_te)
+
+
+
+def img_task(): ...
+
+
 def main():
     DB.bronze()
 
     print(DB.get_numpy_img_task())
     print(DB.get_numpy_txt_task())
+    txt_task()
     # DB.egress()
 
 
