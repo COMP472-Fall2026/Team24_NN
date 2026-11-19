@@ -189,6 +189,7 @@ def img_task():
         factory.build_pipeline(),
         factory.param_grid(),
         cv=5,
+        verbose=10,
     )
 
     # outer = GridSearchCV(
