@@ -65,28 +65,28 @@ class ClassifierFactory:
             {"clf": [DummyClassifier(strategy="most_frequent")]},
             {"clf": [DummyClassifier(strategy="uniform", random_state=seed())]},
             {"clf": [DummyClassifier(strategy="prior", random_state=seed())]},
-            # {"clf": [DummyClassifier(strategy="stratified", random_state=seed())]},
-            # {"clf": [LogisticRegression(max_iter=5000)], "clf__C": [0.01, 0.1, 1, 10]},
+            {"clf": [DummyClassifier(strategy="stratified", random_state=seed())]},
+            {"clf": [LogisticRegression(max_iter=5000)], "clf__C": [0.01, 0.1, 1, 10]},
             {"clf": [NearestCentroid()]},
-            # # sklearn
-            # {
-            #     "clf": [SKLKNN()],
-            #     "clf__n_neighbors": [3, 5, 11],
-            # },
-            # {
-            #     "clf": [SKLTree(random_state=seed())],
-            #     "clf__max_depth": [None, 5, 10],
-            # },
-            # {
-            #     "clf": [SKLForest(random_state=seed())],
-            #     "clf__n_estimators": [100, 300],
-            #     "clf__max_depth": [None, 5, 10],
-            # },
-            # {
-            #     "clf": [SKLMLP(max_iter=1000, random_state=seed())],
-            #     "clf__hidden_layer_sizes": [(50,), (100,)],
-            #     "clf__alpha": [1e-4, 1e-2],
-            # },
+            # sklearn
+            {
+                "clf": [SKLKNN()],
+                "clf__n_neighbors": [3, 5, 11],
+            },
+            {
+                "clf": [SKLTree(random_state=seed())],
+                "clf__max_depth": [None, 5, 10],
+            },
+            {
+                "clf": [SKLForest(random_state=seed())],
+                "clf__n_estimators": [100, 300],
+                "clf__max_depth": [None, 5, 10],
+            },
+            {
+                "clf": [SKLMLP(max_iter=1000, random_state=seed())],
+                "clf__hidden_layer_sizes": [(50,), (100,)],
+                "clf__alpha": [1e-4, 1e-2],
+            },
             # # user
             # {
             #     "clf": [UserKNN()],
