@@ -212,7 +212,7 @@ def main():
     print(DB.get_numpy_txt_task())
     txt_task()
     img_task()
-    # DB.egress()
+    DB.egress()
 
 
 if __name__ == "__main__":
