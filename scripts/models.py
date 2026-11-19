@@ -65,13 +65,13 @@ class ClassifierFactory:
             {"clf": [DummyClassifier(strategy="most_frequent")]},
             {"clf": [DummyClassifier(strategy="uniform", random_state=seed())]},
             {"clf": [DummyClassifier(strategy="prior", random_state=seed())]},
-            {"clf": [DummyClassifier(strategy="stratified", random_state=seed())]},
-            {"clf": [LogisticRegression(max_iter=5000)], "clf__C": [0.01, 0.1, 1, 10]},
-            {"clf": [NearestCentroid()]},
-            # sklearn
-            {
-                "clf": [SKLKNN()],
-                "clf__n_neighbors": [3, 5, 11],
+            # {"clf": [DummyClassifier(strategy="stratified", random_state=seed())]},
+            # {"clf": [LogisticRegression(max_iter=5000)], "clf__C": [0.01, 0.1, 1, 10]},
+            # {"clf": [NearestCentroid()]},
+            # # sklearn
+            # {
+            #     "clf": [SKLKNN()],
+            #     "clf__n_neighbors": [3, 5, 11],
             },
             # {
             #     "clf": [SKLTree(random_state=seed())],
