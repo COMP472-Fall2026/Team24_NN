@@ -5,7 +5,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.neighbors import KNeighborsClassifier, NearestCentroid
 from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import Normalizer, StandardScaler
+from sklearn.preprocessing import Normalizer
 from sklearn.tree import DecisionTreeClassifier
 
 
@@ -70,9 +70,9 @@ class ClassifierFactory:
             {"clf": [DummyClassifier(strategy="stratified", random_state=seed())]},
             # {"clf": [LogisticRegression(max_iter=5000)], "clf__C": [0.01, 0.1, 1, 10]},
             {"clf": [NearestCentroid()]},
-            # sklearn
+            # # user
             {
-                "clf": [SKLKNN()],
+                "clf": [UserKNN()],
                 "clf__n_neighbors": [
                     1,
                     3,
@@ -83,7 +83,7 @@ class ClassifierFactory:
                 "clf__weights": ["uniform", "distance"],
             },
             {
-                "clf": [SKLTree(random_state=seed())],
+                "clf": [UserDecisionTree(random_state=seed())],
                 "clf__max_depth": [
                     None,
                     5,
@@ -92,7 +92,7 @@ class ClassifierFactory:
                 ],
             },
             {
-                "clf": [SKLForest(random_state=seed())],
+                "clf": [UserRandomForest(random_state=seed())],
                 "clf__n_estimators": [
                     5,
                     10,
@@ -124,18 +124,4 @@ class ClassifierFactory:
                 ],
                 "clf__alpha": [1e-4, 1e-2, 1e-3],
             },
-            # # user
-            # {
-            #     "clf": [UserKNN()],
-            #     "clf__n_neighbors": [3, 5, 11],
-            # },
-            # {
-            #     "clf": [UserDecisionTree(random_state=seed())],
-            #     "clf__max_depth": [None, 5, 10],
-            # },
-            # {
-            #     "clf": [UserRandomForest(random_state=seed())],
-            #     "clf__n_estimators": [100, 300],
-            #     "clf__max_depth": [None, 5, 10],
-            # },
         ]
