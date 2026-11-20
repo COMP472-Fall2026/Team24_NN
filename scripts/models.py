@@ -105,24 +105,24 @@ class ClassifierFactory:
                     20,
                 ],
             },
-            # {
-            #     "clf": [SKLMLP(max_iter=1000, random_state=seed(), early_stopping=True)],
-            #     "clf__hidden_layer_sizes": [
-            #         (50,),
-            #         (100,),
-            #         (500,),
-            #         (1000,),
-            #         (
-            #             500,
-            #             500,
-            #         ),
-            #         (
-            #             1000,
-            #             1000,
-            #         ),
-            #     ],
-            #     "clf__alpha": [1e-4, 1e-2, 1e-3],
-            # },
+            {
+                "clf": [SKLMLP(max_iter=1000, random_state=seed(), early_stopping=True)],
+                "clf__hidden_layer_sizes": [
+                    (50,),
+                    (100,),
+                    (500,),
+                    (1000,),
+                    (
+                        500,
+                        500,
+                    ),
+                    (
+                        1000,
+                        1000,
+                    ),
+                ],
+                "clf__alpha": [1e-4, 1e-2, 1e-3],
+            },
             # # user
             # {
             #     "clf": [UserKNN()],
