@@ -111,12 +111,12 @@ class DB:
 
         with DB.con() as con:
             X_tr = np.stack(
-                list(con.sql("select columns('feature_*') from txt_train").fetchnumpy().values()),
+                list(con.sql("select columns('feature_*')::float from txt_train").fetchnumpy().values()),
                 axis=1,
             )
             y_tr = con.sql("select label from txt_train").fetchnumpy()["label"]
             X_te = np.stack(
-                list(con.sql("select columns('feature_*') from txt_test").fetchnumpy().values()),
+                list(con.sql("select columns('feature_*')::float from txt_test").fetchnumpy().values()),
                 axis=1,
             )
             ids = con.sql("select id from txt_test").df()["id"]
@@ -127,12 +127,12 @@ class DB:
 
         with DB.con() as con:
             X_tr = np.stack(
-                list(con.sql("select columns('feature_*') from img_train").fetchnumpy().values()),
+                list(con.sql("select columns('feature_*')::float from img_train").fetchnumpy().values()),
                 axis=1,
             )
             y_tr = con.sql("select label from img_train").fetchnumpy()["label"]
             X_te = np.stack(
-                list(con.sql("select columns('feature_*') from img_test").fetchnumpy().values()),
+                list(con.sql("select columns('feature_*')::float from img_test").fetchnumpy().values()),
                 axis=1,
             )
             ids = con.sql("select id from img_test").df()["id"]
