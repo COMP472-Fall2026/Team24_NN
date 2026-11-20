@@ -78,7 +78,7 @@ class ClassifierFactory:
                     10,
                     20,
                 ],
-                "weights": ["uniform", "distance"],
+                "clf__weights": ["uniform", "distance"],
             },
             {
                 "clf": [SKLTree(random_state=seed())],
