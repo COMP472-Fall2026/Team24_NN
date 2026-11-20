@@ -74,38 +74,18 @@ class ClassifierFactory:
             # # user
             {
                 "clf": [UserKNN()],
-                "clf__n_neighbors": [
-                    1,
-                    3,
-                    5,
-                    10,
-                    20,
-                ],
+                "clf__n_neighbors": [1, 3, 5, 10, 20],
                 "clf__weights": ["uniform", "distance"],
+                "clf__metric": ["l1", "l2"],
             },
             {
                 "clf": [UserDecisionTree(random_state=seed())],
-                "clf__max_depth": [
-                    None,
-                    5,
-                    10,
-                    20,
-                ],
+                "clf__max_depth": [None, 5, 10, 20],
             },
             {
                 "clf": [UserRandomForest(random_state=seed())],
-                "clf__n_estimators": [
-                    5,
-                    10,
-                    20,
-                    50,
-                ],
-                "clf__max_depth": [
-                    None,
-                    5,
-                    10,
-                    20,
-                ],
+                "clf__n_estimators": [5, 10, 20, 50],
+                "clf__max_depth": [None, 5, 10, 20],
             },
             # {
             #     "clf": [SKLMLP(max_iter=1000, random_state=seed(), early_stopping=True)],
