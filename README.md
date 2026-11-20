@@ -4,6 +4,7 @@
 - Angad Singh 40285566
 
 # architecture
+## ml pipeline
 ```mermaid
 flowchart LR
     Data["X, y"] --> CV["StratifiedKFold<br/>n_splits=5, shuffle=True, random_state=seed()"]
