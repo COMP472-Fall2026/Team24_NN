@@ -81,31 +81,36 @@ class ClassifierFactory:
             },
             {
                 "clf": [SKLTree(random_state=seed())],
-                "clf__max_depth": [None, 5, 8, 10],
+                "clf__max_depth": [None, 5, 10, 20],
             },
             {
                 "clf": [SKLForest(random_state=seed())],
-                "clf__n_estimators": [100, 300, 1000, 2000],
-                "clf__max_depth": [None, 5, 8, 10],
-            },
-            {
-                "clf": [SKLMLP(max_iter=1000, random_state=seed(), early_stopping=True)],
-                "clf__hidden_layer_sizes": [
-                    (50,),
-                    (100,),
-                    (500,),
-                    (1000,),
-                    (
-                        500,
-                        500,
-                    ),
-                    (
-                        1000,
-                        1000,
-                    ),
+                "clf__n_estimators": [
+                    5,
+                    10,
+                    20,
+                    50,
                 ],
-                "clf__alpha": [1e-4, 1e-2, 1e-3],
+                "clf__max_depth": [None, 5, 10, 20],
             },
+            # {
+            #     "clf": [SKLMLP(max_iter=1000, random_state=seed(), early_stopping=True)],
+            #     "clf__hidden_layer_sizes": [
+            #         (50,),
+            #         (100,),
+            #         (500,),
+            #         (1000,),
+            #         (
+            #             500,
+            #             500,
+            #         ),
+            #         (
+            #             1000,
+            #             1000,
+            #         ),
+            #     ],
+            #     "clf__alpha": [1e-4, 1e-2, 1e-3],
+            # },
             # # user
             # {
             #     "clf": [UserKNN()],
