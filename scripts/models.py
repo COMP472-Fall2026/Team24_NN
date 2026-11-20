@@ -55,7 +55,8 @@ class ClassifierFactory:
         return Pipeline(
             [
                 ("scaler", StandardScaler()),
-                ("normer", Normalizer())("clf", LogisticRegression()),
+                ("normer", Normalizer()),
+                ("clf", LogisticRegression()),
             ]
         )
 
