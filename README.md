@@ -4,6 +4,76 @@
 - Angad Singh 40285566
 
 # architecture
+## data pipeline
+```mermaid
+flowchart LR
+    subgraph BRONZE["Bronze<br/>csv"]
+        c1["image_train.csv"]
+        c2["image_test.csv"]
+        c5["sample_submission.csv"]
+        c3["sentiment_train.csv"]
+        c4["sentiment_test.csv"]
+    end
+
+    subgraph SILVER["Silver<br/>duckdb"]
+        b1["img_train"]
+        b2["img_test"]
+        b5["sample_submission"]
+        b3["txt_train"]
+        b4["txt_test"]
+    end
+
+    subgraph ML["Machine Learning"]
+        subgraph IMG["image task"]
+            direction TB
+            m1a["supervised"]
+            m1b["unsupervised"]
+            m1a ~~~ m1b
+        end
+        subgraph TXT["text task"]
+            direction TB
+            m2a["supervised"]
+            m2b["unsupervised"]
+            m2a ~~~ m2b
+        end
+    end
+
+    subgraph GOLD["Gold<br/>results"]
+        g2["img_y_test"]
+        g2s["img_grid_search_results"]
+        g2u["img_unsupervised_results"]
+        g1["txt_y_test"]
+        g1s["txt_grid_search_results"]
+        g1u["txt_unsupervised_results"]
+    end
+
+    subgraph SUB["Submission<br/>duckdb"]
+        o1["submission"]
+    end
+
+    subgraph EXP["Export<br/>csv"]
+        o2["submission.csv"]
+    end
+
+    c1 --> b1
+    c2 --> b2
+    c5 --> b5
+    c3 --> b3
+    c4 --> b4
+
+    b1 & b2 --> IMG
+    b3 & b4 --> TXT
+
+    IMG --> g2 & g2s & g2u
+    TXT --> g1 & g1s & g1u
+
+    g1 & g2 --> o1
+    o1 --> o2
+```
+
+
+
+## ml pipeline
 ```mermaid
 flowchart LR
     Data["X, y"] --> CV["StratifiedKFold<br/>n_splits=5, shuffle=True, random_state=seed()"]
