@@ -23,13 +23,33 @@ flowchart LR
         b4["txt_test"]
     end
 
-    subgraph GOLD["Gold<br/>results"]
-        g1["txt_y_test"]
-        g2["img_y_test"]
-        g3["submission"]
+    subgraph ML["Machine Learning"]
+        subgraph IMG["image task"]
+            direction TB
+            m1a["supervised"]
+            m1b["unsupervised"]
+            m1a ~~~ m1b
+        end
+        subgraph TXT["text task"]
+            direction TB
+            m2a["supervised"]
+            m2b["unsupervised"]
+            m2a ~~~ m2b
+        end
     end
 
-    g4["CSV export"]
+    subgraph GOLD["Gold<br/>results"]
+        g2["img_y_test"]
+        g1["txt_y_test"]
+    end
+
+    subgraph SUB["Submission<br/>duckdb"]
+        o1["submission"]
+    end
+
+    subgraph EXP["Export<br/>csv"]
+        o2["submission.csv"]
+    end
 
     c1 --> b1
     c2 --> b2
@@ -37,12 +57,18 @@ flowchart LR
     c3 --> b3
     c4 --> b4
 
-    b3 & b4 --> g1
-    b1 & b2 --> g2
+    b1 & b2 --> IMG
+    b3 & b4 --> TXT
 
-    g1 & g2 --> g3
-    g3 --> g4
+    IMG --> g2
+    TXT --> g1
+
+    g1 & g2 --> o1
+    o1 --> o2
 ```
+
+
+
 ## ml pipeline
 ```mermaid
 flowchart LR
