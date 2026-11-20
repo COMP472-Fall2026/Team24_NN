@@ -40,7 +40,11 @@ flowchart LR
 
     subgraph GOLD["Gold<br/>results"]
         g2["img_y_test"]
+        g2s["img_grid_search_results"]
+        g2u["img_unsupervised_results"]
         g1["txt_y_test"]
+        g1s["txt_grid_search_results"]
+        g1u["txt_unsupervised_results"]
     end
 
     subgraph SUB["Submission<br/>duckdb"]
@@ -60,8 +64,8 @@ flowchart LR
     b1 & b2 --> IMG
     b3 & b4 --> TXT
 
-    IMG --> g2
-    TXT --> g1
+    IMG --> g2 & g2s & g2u
+    TXT --> g1 & g1s & g1u
 
     g1 & g2 --> o1
     o1 --> o2
