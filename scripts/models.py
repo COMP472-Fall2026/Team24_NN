@@ -54,8 +54,9 @@ class ClassifierFactory:
     def build_pipeline(self):
         return Pipeline(
             [
-                ("normer", Normalizer()),
+                ("norm1", Normalizer()),
                 ("scaler", StandardScaler()),
+                ("norm2", Normalizer()),
                 ("clf", LogisticRegression()),
             ]
         )
