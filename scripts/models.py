@@ -76,7 +76,6 @@ class ClassifierFactory:
                 "clf": [UserKNN()],
                 "clf__n_neighbors": [1, 3, 5, 10, 20],
                 "clf__weights": ["uniform", "distance"],
-                "clf__metric": ["l1", "l2"],
             },
             {
                 "clf": [UserDecisionTree(random_state=seed())],
