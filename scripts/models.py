@@ -7,6 +7,7 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.preprocessing import Normalizer
 
 
 def seed():
@@ -55,7 +56,7 @@ class ClassifierFactory:
         return Pipeline(
             [
                 ("scaler", StandardScaler()),
-                ("clf", LogisticRegression()),
+                ("normer", Normalizer())("clf", LogisticRegression()),
             ]
         )
 
@@ -82,7 +83,12 @@ class ClassifierFactory:
             },
             {
                 "clf": [SKLTree(random_state=seed())],
-                "clf__max_depth": [None, 5, 10, 20, ],
+                "clf__max_depth": [
+                    None,
+                    5,
+                    10,
+                    20,
+                ],
             },
             {
                 "clf": [SKLForest(random_state=seed())],
@@ -92,7 +98,12 @@ class ClassifierFactory:
                     20,
                     50,
                 ],
-                "clf__max_depth": [None, 5, 10, 20, ],
+                "clf__max_depth": [
+                    None,
+                    5,
+                    10,
+                    20,
+                ],
             },
             # {
             #     "clf": [SKLMLP(max_iter=1000, random_state=seed(), early_stopping=True)],
