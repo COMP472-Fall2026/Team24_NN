@@ -81,7 +81,7 @@ class ClassifierFactory:
             },
             {
                 "clf": [SKLTree(random_state=seed())],
-                "clf__max_depth": [None, 5, 10, 20],
+                "clf__max_depth": [None, 5, 10, 20, 30],
             },
             {
                 "clf": [SKLForest(random_state=seed())],
@@ -91,7 +91,7 @@ class ClassifierFactory:
                     20,
                     50,
                 ],
-                "clf__max_depth": [None, 5, 10, 20],
+                "clf__max_depth": [None, 5, 10, 20, 30],
             },
             # {
             #     "clf": [SKLMLP(max_iter=1000, random_state=seed(), early_stopping=True)],
