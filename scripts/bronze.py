@@ -1,8 +1,8 @@
 from pathlib import Path
-import pandas as pd
 
 import duckdb
 import numpy as np
+import pandas as pd
 
 # todo: develop this
 
@@ -101,7 +101,7 @@ class DB:
             sub = txt_sub.union(img_sub)
             outpath = Path("./out")
             sub.to_table("submission")
-            con.execute(f"export database '{str(outpath)}' (format csv)")
+            con.execute(f"export database '{outpath}' (format csv)")
 
             sub.show()
 
@@ -149,8 +149,8 @@ def txt_task():
         X_te,
         ids,
     ) = DB.get_numpy_txt_task()
-    from sklearn.model_selection import GridSearchCV
     from models import ClassifierFactory
+    from sklearn.model_selection import GridSearchCV
 
     factory = ClassifierFactory()
     search = GridSearchCV(
@@ -169,6 +169,7 @@ def txt_task():
     y_te = search.predict(X_te)
 
     df_sub = pd.DataFrame({"id": ids, "label": y_te})
+    print(df_sub)
     with DB.con() as con:
         con.sql("from df_sub").to_table("txt_y_test")
 
@@ -182,8 +183,8 @@ def img_task():
         X_te,
         ids,
     ) = DB.get_numpy_img_task()
-    from sklearn.model_selection import GridSearchCV
     from models import ClassifierFactory
+    from sklearn.model_selection import GridSearchCV
 
     factory = ClassifierFactory()
     search = GridSearchCV(
@@ -204,6 +205,7 @@ def img_task():
     y_te = search.predict(X_te)
 
     df_sub = pd.DataFrame({"id": ids, "label": y_te})
+    print(df_sub)
     with DB.con() as con:
         con.sql("from df_sub").to_table("img_y_test")
 
