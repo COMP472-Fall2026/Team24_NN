@@ -4,6 +4,45 @@
 - Angad Singh 40285566
 
 # architecture
+## data pipeline
+```mermaid
+flowchart LR
+    subgraph BRONZE["Bronze<br/>csv"]
+        c1["image_train.csv"]
+        c2["image_test.csv"]
+        c5["sample_submission.csv"]
+        c3["sentiment_train.csv"]
+        c4["sentiment_test.csv"]
+    end
+
+    subgraph SILVER["Silver<br/>duckdb"]
+        b1["img_train"]
+        b2["img_test"]
+        b5["sample_submission"]
+        b3["txt_train"]
+        b4["txt_test"]
+    end
+
+    subgraph GOLD["Gold<br/>results"]
+        g1["txt_y_test"]
+        g2["img_y_test"]
+        g3["submission"]
+    end
+
+    g4["CSV export"]
+
+    c1 --> b1
+    c2 --> b2
+    c5 --> b5
+    c3 --> b3
+    c4 --> b4
+
+    b3 & b4 --> g1
+    b1 & b2 --> g2
+
+    g1 & g2 --> g3
+    g3 --> g4
+```
 ## ml pipeline
 ```mermaid
 flowchart LR
