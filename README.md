@@ -109,6 +109,39 @@ flowchart LR
 
     Agg --> Select["Select best model"]
 ```
+## Repository Contents and File Purpose
+
+| File / Directory | Purpose |
+|---|---|
+| `README.md` | Main project documentation, including setup, execution and usage instructions. |
+| `report_instructions.md` | Contains the course requirements for the project report and documentation. |
+| `pyproject.toml` | Defines the Python project, dependencies and required Python version. |
+| `uv.lock` | Locks dependency versions to ensure a reproducible Python environment. |
+| `main.sh` | Runs the complete pipeline: extracts datasets, trains models, generates predictions and submits to Kaggle. |
+| `add-tools.sh` | Installs and configures development tools used by the project. |
+| `diagram.mmd` | Contains a sample Mermaid diagram. |
+| `diagram.sh` | Generates class diagrams from the Python code. |
+| `.gitignore` | Specifies files and directories Git should ignore. |
+| `.gitattributes` | Configures Git LFS tracking for datasets and other large files. |
+| `data/image_train.csv` | Labeled image classification training dataset. |
+| `data/image_test.csv` | Unlabeled image classification test dataset. |
+| `data/sentiment_train.csv` | Labeled sentiment classification training dataset. |
+| `data/sentiment_test.csv` | Unlabeled sentiment classification test dataset. |
+| `data/sample_submission.csv` | Example of the required Kaggle submission format. |
+| `data/comp-472-project-fall-2026-concordia.zip` | Archive containing the competition datasets. |
+| `out/` | Stores generated outputs, including the database and prediction files. |
+| `out/.gitignore` | Git ignore configuration for the output directory. |
+| `scripts/__init__.py` | Marks the scripts directory as a Python package. |
+| `scripts/bronze.py` | Main pipeline for importing data, training and evaluating classifiers, generating predictions and exporting results. |
+| `scripts/models.py` | Defines classifier pipelines, available models and hyperparameter configurations. |
+| `scripts/user_models.py` | Implements custom KNN, Decision Tree and Random Forest classifiers. |
+| `scripts/send_kaggle.py` | Authenticates with Kaggle and submits the generated predictions. |
+| `scripts/kaggle_test.py` | Tests Kaggle API authentication and connectivity. |
+| `scripts/ok.py` | Performs a basic Python environment check. |
+| `scripts/ok_test.py` | Contains basic pytest environment tests. |
+| `.github/workflows/ok.yml` | GitHub Actions workflow for running the project pipeline and tests. |
+| `.github/workflows/ok-ruff.yml` | GitHub Actions workflow for checking Python formatting and linting. |
+
 
 # strategy
  - code
