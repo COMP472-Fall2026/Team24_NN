@@ -3,6 +3,7 @@
 - Constantinos Korres 40264869
 - Angad Singh 40285566
 # usage
+The following runs grid search with 5 fold stratified cross-validation training a final model and writes predictions to /out/submission.csv.
 ```
 uv run scripts/bronze.py
 ```
