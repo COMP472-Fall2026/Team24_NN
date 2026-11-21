@@ -146,28 +146,3 @@ flowchart LR
 | `.github/workflows/ok-ruff.yml` | GitHub Actions workflow for checking Python formatting and linting. |
 
 
-# strategy
- - code
-   - ci/cd
-   - auto-submit
- - report
-  - outline.md
-  - latex
-   - ci/cd
-  - 
-
-# todo
- - get team running the code
- - make todo list
- - report outline
- - presentation outline
- - bullet points
- - build out data pipeline architecture as per diagram
- - create the report
- - extract relevant data out of pipeline
- - create views and analysis on the training data
- - automate the creation of charts and tables for the report to import them
- - clustering
- - 
-
-# report outline
