@@ -14,22 +14,6 @@ def seed():
     return 42
 
 
-# todo:
-
-# mode classifier (dummy)
-# random regressor (dummy)
-# logistic regressor (baseline)
-# knn (sklearn)
-# decision tree (sklearn)
-# random forest (sklearn)
-# neural net (sklearn)
-# user implemented models (todo)
-# maps to reference implementation for now
-# knn (numpy)
-# decision tree (numpy)
-# random forest (numpy)
-
-
 class SKLKNN(KNeighborsClassifier): ...
 
 
@@ -86,22 +70,22 @@ class ClassifierFactory:
                 "clf__n_estimators": [5, 10, 20, 50],
                 "clf__max_depth": [None, 5, 10, 20],
             },
-            # {
-            #     "clf": [SKLMLP(max_iter=1000, random_state=seed(), early_stopping=True)],
-            #     "clf__hidden_layer_sizes": [
-            #         (50,),
-            #         (100,),
-            #         (500,),
-            #         (1000,),
-            #         (
-            #             500,
-            #             500,
-            #         ),
-            #         (
-            #             1000,
-            #             1000,
-            #         ),
-            #     ],
-            #     "clf__alpha": [1e-4, 1e-2, 1e-3],
-            # },
+            {
+                "clf": [SKLMLP(max_iter=1000, random_state=seed(), early_stopping=True)],
+                "clf__hidden_layer_sizes": [
+                    (50,),
+                    (100,),
+                    (500,),
+                    (1000,),
+                    (
+                        500,
+                        500,
+                    ),
+                    (
+                        1000,
+                        1000,
+                    ),
+                ],
+                "clf__alpha": [1e-4, 1e-2, 1e-3],
+            },
         ]
