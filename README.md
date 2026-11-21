@@ -133,6 +133,8 @@ flowchart LR
 | `data/sentiment_test.csv` | Unlabeled sentiment classification test dataset. |
 | `data/sample_submission.csv` | Example of the required Kaggle submission format. |
 | `data/comp-472-project-fall-2026-concordia.zip` | Archive containing the competition datasets. |
+| `notebooks/unsupervised-learning-with-clustering-pipeline.ipynb` | Kaggle notebook containing in-depth analysis with clustering pipeline. |
+| `notebooks/unsupervised-learning.ipynb` | Kaggle notebook containing unsupervised learning analysis. |
 | `out/` | Stores generated outputs, including the database and prediction files. |
 | `out/.gitignore` | Git ignore configuration for the output directory. |
 | `scripts/__init__.py` | Marks the scripts directory as a Python package. |
